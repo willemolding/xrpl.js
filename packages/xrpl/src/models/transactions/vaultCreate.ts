@@ -91,6 +91,11 @@ export interface VaultCreate extends BaseTransaction {
    * The PermissionedDomain object ID associated with the shares of this Vault.
    */
   DomainID?: string
+
+  /**
+   * Hex-encoded WASM bytecode for the Vault's smart logic.
+   */
+  VaultCode?: string
 }
 
 /* eslint-disable max-lines-per-function -- Not needed to reduce function */
@@ -110,6 +115,7 @@ export function validateVaultCreate(tx: Record<string, unknown>): void {
   validateOptionalField(tx, 'MPTokenMetadata', isString)
   validateOptionalField(tx, 'WithdrawalPolicy', isNumber)
   validateOptionalField(tx, 'DomainID', isString)
+  validateOptionalField(tx, 'VaultCode', isString)
 
   if (tx.Data !== undefined) {
     const dataHex = tx.Data
