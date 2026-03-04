@@ -354,7 +354,7 @@ async function calculateFeePerTransactionType(
       .plus(WASM_FIXED_UPLOAD_COST)
       .plus((WASM_DROPS_PER_BYTE * tx.FinishFunction.length) / 2)
   } else if (tx.TransactionType === 'VaultCreate' && tx.VaultCode != null) {
-    baseFee = baseFee
+    baseFee = (await fetchOwnerReserveFee(client))
       .plus(WASM_FIXED_UPLOAD_COST)
       .plus((WASM_DROPS_PER_BYTE * tx.VaultCode.length) / 2)
   } else if (tx.TransactionType === 'EscrowFinish') {
